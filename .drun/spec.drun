@@ -1,0 +1,59 @@
+# drun (do-run) CLI is a fast, semantic task runner with
+# its own powerful automation language. Effortless tasks, serious speed.
+# Learn more at https://github.com/phillarmonic/drun
+
+version: 2.0
+
+project "migration" version "0.1.0":
+	requires tools:
+		go
+		uv
+		golangci-lint provision
+		gosec provision
+		govulncheck provision
+
+task "default" means "Show available project automation":
+	info "Run xdrun --list to inspect tasks"
+
+task "format" means "Format Go source files":
+	run "gofmt -w ."
+
+task "vet" means "Run Go static analysis in all modules":
+	run ".drun/scripts/modules.sh vet"
+
+task "lint" means "Check formatting and lint Go source in all modules":
+	run ".drun/scripts/modules.sh lint"
+
+task "test" means "Run the Go test suite in all modules":
+	run ".drun/scripts/modules.sh test"
+
+task "test:postgres" means "Run PostgreSQL tests against a temporary container":
+	requires tools:
+		docker
+	run ".drun/scripts/test-postgres.sh"
+
+task "build" means "Build all Go packages in all modules":
+	run ".drun/scripts/modules.sh build"
+
+task "security" means "Run vulnerability and source security checks in all modules":
+	run ".drun/scripts/modules.sh security"
+
+task "docs" means "Serve documentation with live reload":
+	run "uv run zensical serve" attached
+
+task "docs:build" means "Build the documentation site":
+	run "uv run zensical build --clean --strict"
+
+task "graph" means "Refresh the project knowledge graph":
+	requires tools:
+		graphify
+	run "graphify update ."
+
+task "ci" mode "ci" means "Run all required project checks":
+	call task "vet"
+	call task "lint"
+	call task "test"
+	call task "build"
+	call task "security"
+	call task "docs:build"
+	success "All local verification tasks completed successfully."

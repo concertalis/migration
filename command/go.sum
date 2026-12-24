@@ -1,0 +1,4 @@
+github.com/concertalis/console v0.2.0 h1:NtOCqhB8uro34KwqRwe7xXcLdqJSqZhwJoBiZKY0VjQ=
+github.com/concertalis/console v0.2.0/go.mod h1:1Qz7FTbXn/IBYwkRIUmT7prXFZcV1dL+gF3Ie+o4axM=
+github.com/concertalis/persistence v0.1.0 h1:4BGcVYiyL0IQxrAl79+wvG0o+R/4di7VeIZArckEwr4=
+github.com/concertalis/persistence v0.1.0/go.mod h1:qOV++RQfK59gspFD2NQCCc4X2jqoTUsXV8exesLR6PE=

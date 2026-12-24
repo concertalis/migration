@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "revision": "cbc5e89cd209e104d1a52aa11d25c43a95ee69048b88fdfca6d88cd1db243d24",
+  "nodes": [
+    {
+      "id": "migration:1",
+      "kind": "migration",
+      "name": "create_users",
+      "schema_version": 1,
+      "source_span": {
+        "file": "migrations/0001_create_users.up.sql",
+        "start_line": 1,
+        "start_column": 0,
+        "end_line": 0,
+        "end_column": 0
+      },
+      "confidence": "declared",
+      "evidence": "sha256:14361d13a6c85f900e71b9286d18a3f435e3b98b88ce7d5e34dc408986298c20"
+    },
+    {
+      "id": "migration:2",
+      "kind": "migration",
+      "name": "add_email",
+      "schema_version": 1,
+      "source_span": {
+        "file": "migrations/0002_add_email.up.sql",
+        "start_line": 1,
+        "start_column": 0,
+        "end_line": 0,
+        "end_column": 0
+      },
+      "confidence": "declared",
+      "evidence": "sha256:2e2071cc53cd5278df2e6f923333e410fef221e5b9d3caa263235b80e59cd80f"
+    },
+    {
+      "id": "migration:10",
+      "kind": "migration",
+      "name": "add_posts",
+      "schema_version": 1,
+      "source_span": {
+        "file": "migrations/0010_add_posts.up.sql",
+        "start_line": 1,
+        "start_column": 0,
+        "end_line": 0,
+        "end_column": 0
+      },
+      "confidence": "declared",
+      "evidence": "sha256:42fd805c089a2820937225121c45c7aa12b9d34c982795d50e1f2ef705fd6611"
+    }
+  ],
+  "edges": []
+}
+

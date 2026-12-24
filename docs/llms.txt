@@ -1,0 +1,24 @@
+# Migration
+
+> Migration is a Go library for versioned database migrations on SQLite and PostgreSQL, with checksums, locking, dry-run planning and explicit destructive confirmation. It applies numbered SQL files, records their checksums in a history table, refuses edited or missing files, and requires explicit confirmation for destructive steps.
+
+Requires Go 1.27 or later.
+
+## Use
+
+Load files with `migration.Load`, create a runner with `migration.New(db, dialect, set)`, then use `Runner.Status`, `Runner.Plan`, `Runner.Apply` and `Runner.Resolve`. The root module requires only `github.com/concertalis/persistence`; the application brings the SQLite or PostgreSQL driver. The separate `command` module adds the `database` console command with `status`, `plan`, `migrate`, `rollback` and `resolve`. The `descriptor` package reads migration files only and exports `migration` nodes.
+
+## Safety
+
+The destructive check is a keyword search, not proof of safety. Take a tested backup before a destructive step and use expand-and-contract changes: add a new column, deploy code that uses both shapes, backfill, then remove the old column in a later migration.
+
+## Limits
+
+No Go migrations, no other databases, no SQL generation from structs, and no automatic migration on application start. PostgreSQL needs a direct connection or a session-mode pooler.
+
+## Docs
+
+- [Home](https://concertalis.github.io/migration/): documentation home.
+- [Guide](https://concertalis.github.io/migration/guide/): files, safety, backends and console commands.
+- [Glossary](https://concertalis.github.io/migration/glossary/): terms used by the project.
+- [ADR 0001](https://concertalis.github.io/migration/adr/0001-public-contract/): the public contract, proposed until accepted.
